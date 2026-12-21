@@ -229,3 +229,24 @@ webapp/
 - Times are stored and shown in UTC.
 - Uploaded trials must already be preprocessed the way the Stanford dataset is: 62.5 Hz, 32 samples, EGI electrode order. Raw EEG recordings are not supported.
 - The model is about 43 % accurate on unseen single trials (chance is 16.7 %), so individual predictions are often wrong. This is a research demonstration, not a medical device.
+
+---
+
+# Project Screenshots
+
+## NeuroVision EEG Web Application
+
+### Screenshot 1
+![Screenshot 1](screenshots/Screenshot%202026-12-21%20130817.png)
+
+### Screenshot 2
+![Screenshot 2](screenshots/Screenshot%202026-12-21%20130849.png)
+
+### Screenshot 3
+![Screenshot 3](screenshots/Screenshot%202026-12-21%20130922.png)
+
+### Screenshot 4
+![Screenshot 4](screenshots/Screenshot%202026-12-21%20130936.png)
+
+### Screenshot 5
+![Screenshot 5](screenshots/Screenshot%202026-12-21%20131642.png)
