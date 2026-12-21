@@ -27,7 +27,7 @@ data/raw/
 # Temporary files
 .DS_Store
 Thumbs.db
-data/
+data/raw/
 
 webapp/instance/
 *.db
