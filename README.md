@@ -232,21 +232,24 @@ webapp/
 
 ---
 
+---
+
 # Project Screenshots
 
-## NeuroVision EEG Web Application
+![Screenshot 1](screenshots/1.png)
 
-### Screenshot 1
-![Screenshot 1](screenshots/Screenshot%202026-12-21%20130817.png)
+![Screenshot 2](screenshots/2.png)
 
-### Screenshot 2
-![Screenshot 2](screenshots/Screenshot%202026-12-21%20130849.png)
+![Screenshot 3](screenshots/3.png)
 
-### Screenshot 3
-![Screenshot 3](screenshots/Screenshot%202026-12-21%20130922.png)
+![Screenshot 4](screenshots/4.png)
 
-### Screenshot 4
-![Screenshot 4](screenshots/Screenshot%202026-12-21%20130936.png)
+![Screenshot 5](screenshots/5.png)
 
-### Screenshot 5
-![Screenshot 5](screenshots/Screenshot%202026-12-21%20131642.png)
+![Screenshot 6](screenshots/6.png)
+
+![Screenshot 7](screenshots/7.png)
+
+![Screenshot 8](screenshots/8.png)
+
+![Screenshot 9](screenshots/9.png)
