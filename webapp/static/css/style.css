@@ -1,0 +1,38 @@
+:root {
+  --nv-ink: #0f1b2d;
+  --nv-accent: #2563eb;
+  --nv-accent-2: #0ea5a4;
+  --nv-bg: #f5f7fb;
+}
+body { background: var(--nv-bg); color: #1f2937; }
+.nv-nav { background: var(--nv-ink); }
+.nv-nav .nav-link.active { color: #fff; font-weight: 600; }
+.nv-footer { background: #fff; border-top: 1px solid #e5e7eb; color: #6b7280; }
+
+.hero {
+  background: radial-gradient(1200px 400px at 10% -10%, rgba(37,99,235,.35), transparent),
+              radial-gradient(900px 400px at 100% 0%, rgba(14,165,164,.30), transparent), var(--nv-ink);
+  color: #e5edf8;
+}
+.hero h1 { color: #fff; }
+.hero .lead { color: #c7d2e3; }
+.hero-stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: .75rem; }
+.hero-stat .v { font-size: 1.6rem; font-weight: 700; color: #fff; }
+
+.card { border: 1px solid #e5e7eb; border-radius: .75rem; box-shadow: 0 1px 2px rgba(15,27,45,.04); }
+.card-header { background: #fff; font-weight: 600; border-bottom: 1px solid #eef0f4; }
+.stat-card .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; }
+.stat-card .value { font-size: 1.75rem; font-weight: 700; color: var(--nv-ink); }
+.stat-icon { width: 44px; height: 44px; border-radius: .6rem; display: grid; place-items: center; font-size: 1.3rem; }
+.feature-icon { width: 48px; height: 48px; border-radius: .75rem; display: grid; place-items: center;
+  background: rgba(37,99,235,.1); color: var(--nv-accent); font-size: 1.4rem; }
+.chart-box { position: relative; height: 260px; }
+.auth-card { max-width: 440px; }
+.table td, .table th { vertical-align: middle; }
+.badge-PENDING { background: #f59e0b; }
+.badge-APPROVED { background: #16a34a; }
+.badge-REJECTED { background: #dc2626; }
+.conf-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; min-width: 60px; }
+.conf-bar > span { display: block; height: 100%; background: var(--nv-accent); }
+.result-hero { background: linear-gradient(135deg, #1e3a8a, #0f766e); color: #fff; border-radius: .75rem; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }

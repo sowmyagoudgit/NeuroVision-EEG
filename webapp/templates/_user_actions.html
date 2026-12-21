@@ -1,0 +1,19 @@
+{# expects variable u (user row) #}
+<div class="d-flex flex-wrap gap-1">
+  {% for action, label, cls, show in [
+      ('approve', 'Approve', 'btn-success', u.status != 'APPROVED'),
+      ('reject', 'Reject', 'btn-outline-danger', u.status != 'REJECTED'),
+      ('pending', 'Set pending', 'btn-outline-secondary', u.status != 'PENDING')] if show %}
+  <form method="post" action="{{ url_for('admin_user_action', uid=u.id, action=action) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm {{ cls }}">{{ label }}</button>
+  </form>
+  {% endfor %}
+  {% if show_delete %}
+  <form method="post" action="{{ url_for('admin_user_action', uid=u.id, action='delete') }}"
+        data-confirm="Delete {{ u.email }} and all their records?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+  </form>
+  {% endif %}
+</div>

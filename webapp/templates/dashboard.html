@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-0">Welcome, {{ current_user.name }}</h1>
+      <span class="text-secondary small">Your EEG classification workspace</span>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('predict') }}"><i class="bi bi-lightning-charge me-1"></i>Classify an EEG trial</a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    {% set cards = [
+      ('collection', 'Your predictions', stats.total, '#2563eb'),
+      ('speedometer2', 'Avg. confidence', ('%.1f%%'|format(stats.avg_conf*100)) if stats.avg_conf is not none else '—', '#0ea5a4'),
+      ('check2-circle', 'Correct on labelled trials', (stats.correct ~ ' / ' ~ stats.labelled) if stats.labelled else '—', '#16a34a'),
+      ('award', 'Most predicted', stats.top or '—', '#f59e0b')] %}
+    {% for icon, label, value, color in cards %}
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card p-3 h-100 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon" style="background: {{ color }}1a; color: {{ color }}"><i class="bi bi-{{ icon }}"></i></div>
+        <div><div class="label">{{ label }}</div><div class="value {{ 'fs-6' if value is string and value|length > 8 }}">{{ value }}</div></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Your predicted categories</div>
+        <div class="card-body">{% if stats.total %}<div class="chart-box"><canvas id="distChart"></canvas></div>
+          {% else %}<p class="text-secondary mb-0">No predictions yet. <a href="{{ url_for('predict') }}">Run your first one</a>.</p>{% endif %}</div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Model performance on held-out test trials (%)</div>
+        <div class="card-body"><div class="chart-box"><canvas id="modelChart"></canvas></div></div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Your activity per day</div>
+        <div class="card-body">{% if stats.total %}<div class="chart-box"><canvas id="dayChart"></canvas></div>
+          {% else %}<p class="text-secondary mb-0">Activity appears here after your first prediction.</p>{% endif %}</div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header d-flex justify-content-between">Recent predictions
+          <a class="small" href="{{ url_for('history') }}">View all</a></div>
+        <div class="card-body p-0">
+          {% if recent %}
+          <div class="table-responsive"><table class="table table-sm table-hover mb-0">
+            <thead><tr><th>Time (UTC)</th><th>Prediction</th><th>Confidence</th><th></th></tr></thead>
+            <tbody>{% for p in recent %}
+              <tr><td class="small">{{ p.created_at }}</td><td>{{ p.predicted }}</td><td>{{ '%.1f'|format(p.confidence*100) }}%</td>
+                <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('result', pred_id=p.id) }}">Open</a></td></tr>
+            {% endfor %}</tbody></table></div>
+          {% else %}<p class="text-secondary p-3 mb-0">Nothing here yet.</p>{% endif %}
+        </div></div>
+    </div>
+  </div>
+  <p class="small text-secondary">Deployed model: <strong>{{ best|replace('_','-') }}</strong> · test accuracy
+    {{ '%.1f'|format(best_metrics.test_accuracy*100) }}% · macro-F1 {{ '%.3f'|format(best_metrics.test_f1_macro) }} · chance 16.7%.</p>
+</div>
+<script type="application/json" id="dash-data">{{ charts|tojson }}</script>
+{% endblock %}

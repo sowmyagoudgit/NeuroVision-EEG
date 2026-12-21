@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero py-5 mb-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge text-bg-primary mb-3">Brain–Computer Interface · Deep Learning</span>
+        <h1 class="display-5 fw-bold">Decode what a person is seeing from a single EEG trial</h1>
+        <p class="lead mt-3">NeuroVision classifies 0.5-second EEG recordings into six visual object categories with a
+          hybrid <strong>CNN-LSTM</strong>, trained alongside CNN, LSTM and a conditional GAN on real recordings.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if current_user %}
+            <a class="btn btn-light btn-lg" href="{{ url_for('admin_dashboard' if current_user.role=='admin' else 'dashboard') }}">Open dashboard</a>
+          {% else %}
+            <a class="btn btn-light btn-lg" href="{{ url_for('register') }}"><i class="bi bi-person-plus me-1"></i>Create account</a>
+            <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">User login</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6"><div class="hero-stat p-3"><div class="v">{{ '%.1f'|format(metrics.test_accuracy*100) }}%</div>Test accuracy ({{ best|replace('_','-') }})</div></div>
+          <div class="col-6"><div class="hero-stat p-3"><div class="v">16.7%</div>Chance level (6 classes)</div></div>
+          <div class="col-6"><div class="hero-stat p-3"><div class="v">{{ '%.3f'|format(metrics.test_roc_auc_ovr) }}</div>ROC-AUC (one-vs-rest)</div></div>
+          <div class="col-6"><div class="hero-stat p-3"><div class="v">15,552</div>Real EEG trials used</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <h2 class="h4 fw-bold mb-3">How it works</h2>
+  <div class="row g-4 mb-5">
+    {% for icon, title, text in [
+      ('upload', 'Provide an EEG trial', 'Pick a held-out recording or upload a .csv/.npy trial (109 electrodes × 32 samples, 62.5 Hz).'),
+      ('sliders', 'Same preprocessing', 'The saved per-electrode scaler from training standardises the signal exactly as in the notebooks.'),
+      ('cpu', 'CNN-LSTM inference', 'Convolutions learn spatial–temporal filters; stacked LSTMs model the response over time.'),
+      ('bar-chart', 'Results & history', 'See the category, confidence, class probabilities and occipital ERPs, saved to your history.')] %}
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100 p-3">
+        <div class="feature-icon mb-3"><i class="bi bi-{{ icon }}"></i></div>
+        <h3 class="h6 fw-semibold">{{ title }}</h3>
+        <p class="text-secondary small mb-0">{{ text }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2 class="h4 fw-bold mb-3">Object categories</h2>
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    {% for c in classes %}<span class="badge rounded-pill text-bg-light border px-3 py-2">{{ c }}</span>{% endfor %}
+  </div>
+</div>
+{% endblock %}

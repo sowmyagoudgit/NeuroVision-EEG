@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <h1 class="h3 fw-bold mb-3"><i class="bi bi-shield-check me-1"></i>Admin dashboard</h1>
+  <div class="row g-3 mb-4">
+    {% for icon, label, value, color, link in [
+      ('people', 'Registered users', stats.users, '#2563eb', url_for('admin_users')),
+      ('hourglass-split', 'Pending approval', stats.pending, '#f59e0b', url_for('admin_users', status='PENDING')),
+      ('collection', 'Total predictions', stats.predictions, '#0ea5a4', url_for('admin_records')),
+      ('check2-circle', 'Correct on labelled trials', (stats.correct ~ ' / ' ~ stats.labelled) if stats.labelled else '—', '#16a34a', url_for('admin_records'))] %}
+    <div class="col-sm-6 col-xl-3">
+      <a class="text-decoration-none" href="{{ link }}">
+      <div class="card stat-card p-3 h-100 d-flex flex-row align-items-center gap-3">
+        <div class="stat-icon" style="background: {{ color }}1a; color: {{ color }}"><i class="bi bi-{{ icon }}"></i></div>
+        <div><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div>
+      </div></a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-7">
+      <div class="card h-100"><div class="card-header d-flex justify-content-between">Pending registrations
+        <a class="small" href="{{ url_for('admin_users') }}">Manage all users</a></div>
+        <div class="card-body p-0">
+          {% if pending %}<div class="table-responsive"><table class="table table-sm mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Action</th></tr></thead>
+            <tbody>{% for u in pending %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td class="small">{{ u.created_at }}</td>
+              <td>{% set show_delete = false %}{% include "_user_actions.html" %}</td></tr>{% endfor %}</tbody></table></div>
+          {% else %}<p class="text-secondary p-3 mb-0">No registrations waiting for approval.</p>{% endif %}
+        </div></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100"><div class="card-header">Users by status</div>
+        <div class="card-body"><div class="chart-box"><canvas id="statusChart"></canvas></div></div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header">Predicted categories (all users)</div>
+        <div class="card-body">{% if stats.predictions %}<div class="chart-box"><canvas id="distChart"></canvas></div>
+          {% else %}<p class="text-secondary mb-0">No predictions yet.</p>{% endif %}</div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-header d-flex justify-content-between">Latest activity
+        <a class="small" href="{{ url_for('admin_activity') }}">Full log</a></div>
+        <ul class="list-group list-group-flush small">
+          {% for a in activities %}<li class="list-group-item d-flex justify-content-between gap-2">
+            <span><span class="badge text-bg-light border">{{ a.action }}</span> {{ a.actor }}</span>
+            <span class="text-secondary text-nowrap">{{ a.created_at }}</span></li>
+          {% else %}<li class="list-group-item text-secondary">No activity yet.</li>{% endfor %}
+        </ul></div>
+    </div>
+    <div class="col-12">
+      <div class="card"><div class="card-header">Predictions per day</div>
+        <div class="card-body">{% if stats.predictions %}<div class="chart-box"><canvas id="dayChart"></canvas></div>
+          {% else %}<p class="text-secondary mb-0">No predictions yet.</p>{% endif %}</div></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="admin-data">{{ charts|tojson }}</script>
+{% endblock %}

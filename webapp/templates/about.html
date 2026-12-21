@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="container py-3">
+  <h1 class="h3 fw-bold">About the project</h1>
+  <p class="text-secondary col-lg-9">This application deploys the best model from the project
+    <em>EEG-Based Visual Object Classification with CNN, LSTM, CNN-LSTM and Conditional GAN</em>, built from the IEEE review
+    by W. Li et al., “Deep Learning for EEG-Based Visual Classification and Reconstruction,” <em>IEEE Trans. Biomedical
+    Engineering</em>, 72(11), 2025.</p>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header">Dataset</div>
+        <div class="card-body small">
+          <p>Stanford EEG visual-object dataset (Kaneshiro et al., <em>PLoS ONE</em> 2015). Subjects S1–S3 are used. EEG was
+            recorded while participants viewed 72 images from 6 categories.</p>
+          <ul class="mb-0">
+            <li>{{ meta.n_electrodes }} electrodes (E1–E{{ meta.n_electrodes }}) × {{ meta.n_time_samples }} samples at {{ meta.sampling_rate_hz }} Hz (0–496 ms)</li>
+            <li>Split: {{ ev.split_sizes.train }} train / {{ ev.split_sizes.val }} validation / {{ ev.split_sizes.test }} test trials</li>
+            <li>Preprocessing: per-electrode standardisation fitted on training data only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header">Trained models (held-out test set)</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1</th><th>ROC-AUC</th></tr></thead>
+            <tbody>
+            {% for name, m in ev.classifiers.items() %}
+              <tr class="{{ 'table-primary' if name == ev.best_model }}">
+                <td>{{ name|replace('_', '-') }}{% if name == ev.best_model %} <span class="badge text-bg-primary">best</span>{% endif %}</td>
+                <td>{{ '%.1f'|format(m.test_accuracy*100) }}%</td><td>{{ '%.3f'|format(m.test_f1_macro) }}</td>
+                <td>{{ '%.3f'|format(m.test_roc_auc_ovr) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Conditional GAN</div>
+        <div class="card-body small">
+          An auxiliary-classifier conditional WGAN-GP generates category-specific EEG. Fidelity against real trials:
+          ERP correlation {{ '%.2f'|format(ev.cgan.mean_spatiotemporal_ERP_corr) }}, log-PSD correlation
+          {{ '%.2f'|format(ev.cgan.log_PSD_corr) }}. Adding its synthetic trials to training did not improve accuracy, so the
+          deployed model is the CNN-LSTM trained on real data only.
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="small text-secondary mt-4">Results come from one model pooled across three subjects. They are not directly
+    comparable with the per-subject 10-fold cross-validation figures in the paper. This is a research demonstration, not a
+    medical device.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}All Records{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <h1 class="h3 fw-bold">All prediction records</h1>
+  <p class="text-secondary small">{{ preds|length }} records from all users. Times are in UTC.</p>
+  {% set show_user = true %}
+  {% include "_predictions_table.html" %}
+</div>
+{% endblock %}

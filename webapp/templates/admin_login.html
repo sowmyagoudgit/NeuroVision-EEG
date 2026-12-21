@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="card auth-card mx-auto p-4 border-dark">
+    <h1 class="h4 fw-bold mb-1"><i class="bi bi-shield-lock me-1"></i>Administrator login</h1>
+    <p class="text-secondary small">Restricted to administrator accounts.</p>
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3"><label class="form-label" for="username">Username</label>
+        <input class="form-control" id="username" name="username" value="{{ username }}" required autocomplete="username"></div>
+      <div class="mb-3"><label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" type="password" name="password" required autocomplete="current-password"></div>
+      <button class="btn btn-dark w-100">Log in as admin</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <h1 class="h3 fw-bold">Your prediction history</h1>
+  <p class="text-secondary small">Only your own records are shown. Times are in UTC.</p>
+  {% include "_predictions_table.html" %}
+</div>
+{% endblock %}

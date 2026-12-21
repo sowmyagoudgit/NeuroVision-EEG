@@ -1,0 +1,64 @@
+{
+  "classifiers": {
+    "CNN": {
+      "val_accuracy": 0.41448778396913843,
+      "test_accuracy": 0.4089155593656237,
+      "test_top2_accuracy": 0.6356622374624946,
+      "test_precision_macro": 0.403867669407904,
+      "test_recall_macro": 0.4090593865784325,
+      "test_f1_macro": 0.4032475263334312,
+      "test_cohen_kappa": 0.29071058201863076,
+      "test_roc_auc_ovr": 0.7535580656182287,
+      "params": 6758.0,
+      "epochs": 66.0
+    },
+    "LSTM": {
+      "val_accuracy": 0.3416202314616374,
+      "test_accuracy": 0.32876125160737246,
+      "test_top2_accuracy": 0.5302186026575225,
+      "test_precision_macro": 0.3272388338844541,
+      "test_recall_macro": 0.32884406926966675,
+      "test_f1_macro": 0.32705049517376045,
+      "test_cohen_kappa": 0.19451086771996362,
+      "test_roc_auc_ovr": 0.6794906092507155,
+      "params": 175814.0,
+      "epochs": 35.0
+    },
+    "CNN_LSTM": {
+      "val_accuracy": 0.4586369481354479,
+      "test_accuracy": 0.433347621088727,
+      "test_top2_accuracy": 0.672524646378054,
+      "test_precision_macro": 0.4293358830942233,
+      "test_recall_macro": 0.4334854829657972,
+      "test_f1_macro": 0.4286887046242232,
+      "test_cohen_kappa": 0.32004325477880424,
+      "test_roc_auc_ovr": 0.7835913363667593,
+      "params": 41254.0,
+      "epochs": 61.0
+    },
+    "cGAN_Aug_CNN_LSTM": {
+      "val_accuracy": 0.4252036005143592,
+      "test_accuracy": 0.40162880411487356,
+      "test_top2_accuracy": 0.6292327475353622,
+      "test_precision_macro": 0.4020133691609111,
+      "test_recall_macro": 0.401654279198086,
+      "test_f1_macro": 0.3988923287898531,
+      "test_cohen_kappa": 0.2819336940199211,
+      "test_roc_auc_ovr": 0.7539975464864873,
+      "params": 41254.0,
+      "epochs": 80.0
+    }
+  },
+  "cgan": {
+    "mean_spatiotemporal_ERP_corr": 0.6800152132451561,
+    "log_PSD_corr": 0.9560882276099025,
+    "real_CNN_LSTM_accuracy_on_synthetic": 0.6126705653021443,
+    "real_CNN_LSTM_test_accuracy_on_real": 0.433347621088727
+  },
+  "best_model": "CNN_LSTM",
+  "split_sizes": {
+    "train": 10261,
+    "val": 2333,
+    "test": 2333
+  }
+}

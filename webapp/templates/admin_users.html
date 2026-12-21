@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 fw-bold mb-0">Users</h1>
+    <div class="btn-group btn-group-sm">
+      {% for s in ['ALL', 'PENDING', 'APPROVED', 'REJECTED'] %}
+        <a class="btn {{ 'btn-primary' if status == s else 'btn-outline-primary' }}" href="{{ url_for('admin_users', status=s) }}">{{ s|title }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% if users %}
+  <div class="card"><div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Status</th><th>Registered</th><th>Last login</th><th>Predictions</th><th>Actions</th></tr></thead>
+      <tbody>{% for u in users %}
+        <tr><td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td>
+          <td><span class="badge badge-{{ u.status }}">{{ u.status }}</span></td>
+          <td class="small">{{ u.created_at }}</td><td class="small">{{ u.last_login or '—' }}</td><td>{{ u.n_preds }}</td>
+          <td>{% set show_delete = true %}{% include "_user_actions.html" %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div></div>
+  {% else %}<div class="card p-4 text-center text-secondary">No users in this view.</div>{% endif %}
+</div>
+{% endblock %}

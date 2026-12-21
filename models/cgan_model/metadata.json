@@ -1,0 +1,25 @@
+{
+  "type": "conditional AC-WGAN-GP",
+  "lr_generator": 0.0001,
+  "lr_critic": 0.0003,
+  "latent_dim": 64,
+  "epochs": 40,
+  "n_critic": 2,
+  "gp_weight": 10.0,
+  "aux_class_weight": 1.0,
+  "output_layout": "(time, electrodes), standardised units",
+  "evaluation": {
+    "mean_spatiotemporal_ERP_corr": 0.6800152132451561,
+    "log_PSD_corr": 0.9560882276099025,
+    "real_CNN_LSTM_accuracy_on_synthetic": 0.6126705653021443,
+    "real_CNN_LSTM_test_accuracy_on_real": 0.433347621088727
+  },
+  "erp_corr_E75": {
+    "Human Body": 0.714232253500749,
+    "Human Face": 0.811419073288188,
+    "Animal Body": 0.9329606997751689,
+    "Animal Face": 0.8437425682645194,
+    "Fruit/Vegetable": 0.8157099397708163,
+    "Inanimate Object": 0.7242358256341428
+  }
+}

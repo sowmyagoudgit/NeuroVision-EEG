@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <h1 class="h3 fw-bold mb-3">Profile</h1>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card p-3 h-100">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="stat-icon" style="background:#2563eb1a;color:#2563eb"><i class="bi bi-person"></i></div>
+          <div><div class="fw-semibold">{{ current_user.name }}</div><div class="small text-secondary">{{ current_user.email }}</div></div>
+        </div>
+        <dl class="row small mb-0">
+          <dt class="col-5">Status</dt><dd class="col-7"><span class="badge badge-{{ current_user.status }}">{{ current_user.status }}</span></dd>
+          <dt class="col-5">Registered</dt><dd class="col-7">{{ current_user.created_at }}</dd>
+          <dt class="col-5">Approved</dt><dd class="col-7">{{ current_user.reviewed_at or '—' }}</dd>
+          <dt class="col-5">Last login</dt><dd class="col-7">{{ current_user.last_login or '—' }}</dd>
+          <dt class="col-5">Predictions</dt><dd class="col-7">{{ n_preds }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card p-3 h-100">
+        <h2 class="h6 fw-semibold">Update name</h2>
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="update_name">
+          <input class="form-control mb-2" name="name" value="{{ current_user.name }}" required minlength="2" maxlength="80">
+          <button class="btn btn-outline-primary btn-sm">Save</button>
+        </form>
+        <h2 class="h6 fw-semibold mt-4">Change password</h2>
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="change_password">
+          <input class="form-control mb-2" type="password" name="current_password" placeholder="Current password" required autocomplete="current-password">
+          <input class="form-control mb-2" type="password" name="new_password" placeholder="New password" required autocomplete="new-password">
+          <input class="form-control mb-2" type="password" name="confirm_password" placeholder="Confirm new password" required autocomplete="new-password">
+          <button class="btn btn-outline-primary btn-sm">Change password</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card h-100"><div class="card-header">Your recent activity</div>
+        <ul class="list-group list-group-flush small">
+          {% for a in activities %}<li class="list-group-item"><span class="badge text-bg-light border">{{ a.action }}</span>
+            <span class="text-secondary">{{ a.created_at }}</span>{% if a.details %}<div>{{ a.details }}</div>{% endif %}</li>
+          {% else %}<li class="list-group-item text-secondary">No activity yet.</li>{% endfor %}
+        </ul></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Classify EEG{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <h1 class="h3 fw-bold">Classify an EEG trial</h1>
+  <p class="text-secondary">The saved CNN-LSTM predicts which of the 6 object categories the participant was viewing.</p>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-database me-1"></i>Option A · Held-out test recording</div>
+        <div class="card-body">
+          <p class="small text-secondary">Real EEG trials that the model never saw during training. Each one's true category is
+            shown with the result so you can check it.</p>
+          <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="mode" value="sample">
+            <div class="table-responsive" style="max-height: 340px">
+            <table class="table table-sm table-hover align-middle">
+              <thead class="sticky-top bg-white"><tr><th></th><th>#</th><th>Subject</th><th>Image</th><th>True category</th></tr></thead>
+              <tbody>{% for s in samples %}
+                <tr><td><input class="form-check-input" type="radio" name="sample_index" value="{{ s.index }}" id="s{{ s.index }}" {{ 'checked' if loop.first }}></td>
+                  <td><label for="s{{ s.index }}">{{ s.index }}</label></td><td>{{ s.subject }}</td><td>{{ s.image }}</td><td>{{ s.true_label }}</td></tr>
+              {% endfor %}</tbody>
+            </table></div>
+            <button class="btn btn-primary"><i class="bi bi-lightning-charge me-1"></i>Classify selected trial</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-upload me-1"></i>Option B · Upload your own trial</div>
+        <div class="card-body">
+          <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="mode" value="upload">
+            <div class="mb-3">
+              <input class="form-control" type="file" name="eeg_file" accept=".csv,.npy" required>
+              <div class="form-text">.csv or .npy, max 2 MB. Either an array of shape <span class="mono">(≥109, 32)</span>
+                (rows = electrodes E1…, columns = 32 samples at 62.5 Hz, in the dataset's original units), or one flat
+                Stanford <span class="mono">X_2D</span> row in electrode-major order.</div>
+            </div>
+            <button class="btn btn-outline-primary"><i class="bi bi-cloud-arrow-up me-1"></i>Upload &amp; classify</button>
+          </form>
+          <hr>
+          <p class="small mb-1">Need a correctly formatted file?</p>
+          <a class="btn btn-sm btn-light border" href="{{ url_for('download_example') }}"><i class="bi bi-download me-1"></i>Download an example trial (CSV)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

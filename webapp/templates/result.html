@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Result #{{ p.id }}{% endblock %}
+{% block content %}
+<div class="container pt-4 pb-2">
+  <div class="result-hero p-4 mb-4">
+    <div class="row align-items-center g-3">
+      <div class="col-md-8">
+        <div class="small text-white-50">Prediction #{{ p.id }} · {{ p.created_at }} UTC · {{ p.source }}
+          {% if current_user.role == 'admin' %} · by {{ p.user_name }} ({{ p.user_email }}){% endif %}</div>
+        <h1 class="display-6 fw-bold mb-1">{{ p.predicted }}</h1>
+        <div>Confidence <strong>{{ '%.1f'|format(p.confidence*100) }}%</strong></div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        {% if p.true_label %}
+          <div class="small text-white-50">True category</div>
+          <div class="fs-5 fw-semibold">{{ p.true_label }}</div>
+          {% if p.true_label == p.predicted %}<span class="badge text-bg-success mt-1"><i class="bi bi-check-lg"></i> Correct</span>
+          {% else %}<span class="badge text-bg-danger mt-1"><i class="bi bi-x-lg"></i> Incorrect</span>{% endif %}
+        {% else %}<span class="badge text-bg-light">True label unknown (uploaded input)</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-6"><div class="card h-100"><div class="card-header">Class probabilities</div>
+      <div class="card-body"><div class="chart-box"><canvas id="probChart"></canvas></div></div></div></div>
+    <div class="col-lg-6"><div class="card h-100"><div class="card-header">Input signal at occipital electrodes</div>
+      <div class="card-body">{% if erp %}<div class="chart-box"><canvas id="erpChart"></canvas></div>{% else %}<p class="text-secondary">Not stored.</p>{% endif %}</div></div></div>
+  </div>
+  <p class="small text-secondary mt-3">The model is right about 43% of the time on unseen single trials (chance 16.7%), so
+    read low-confidence results with care.</p>
+  <div class="d-flex gap-2">
+    {% if current_user.role == 'admin' %}<a class="btn btn-outline-secondary" href="{{ url_for('admin_records') }}">Back to records</a>
+    {% else %}<a class="btn btn-primary" href="{{ url_for('predict') }}">Classify another</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('history') }}">History</a>{% endif %}
+  </div>
+</div>
+<script type="application/json" id="probs">{{ probs|tojson }}</script>
+<script type="application/json" id="erp">{{ erp|tojson }}</script>
+{% endblock %}
